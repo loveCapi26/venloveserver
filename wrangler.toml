@@ -1,0 +1,25 @@
+# Own server on Cloudflare (Workers + one Durable Object, free plan).
+# «Deploy to Cloudflare» uses this file; by hand:  npx wrangler deploy --name <random name the app suggests>
+# The name is the address, https://<name>.<your-subdomain>.workers.dev: neutral on purpose, it
+# should not tell what the server is for. A random one is even better.
+name = "venloveserver"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# Where the app lives: right after a deploy the server's address shows one page with a button back
+# there, and the app claims the server (only until the first claim, at most a day).
+APP_URL = "https://capi-44t.pages.dev/"
+
+# No request logs.
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "CapiHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CapiHub"]

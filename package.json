@@ -1,0 +1,16 @@
+{
+  "name": "venloveserver",
+  "private": true,
+  "type": "module",
+  "description": "Capi own server: Cloudflare Worker + Durable Object, or Node on a VM (with TURN)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "node": "node node/server.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
